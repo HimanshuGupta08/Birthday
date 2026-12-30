@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday &amp; New Year, Nandini! 🎁</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFBF5',
+            lavender: '#EFE9FB',
+            lilac: '#9B7EDE',
+            plum: '#4A3B5C',
+            peach: '#FFE5D4',
+            apricot: '#F4A27E',
+            berry: '#D96B8A',
+          },
+          boxShadow: {
+            'scrapbook': '0 14px 30px -10px rgba(74, 59, 92, 0.14), 0 4px 10px rgba(244, 162, 126, 0.12)',
+            'card-soft': '0 16px 40px -12px rgba(155, 126, 222, 0.18), 0 4px 12px rgba(74, 59, 92, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFBF5;
+    }
+
+    body {
+      background-color: #FFFBF5;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(239, 233, 251, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(255, 229, 212, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 20% 65%, rgba(255, 229, 212, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 88% 85%, rgba(239, 233, 251, 0.85) 0%, transparent 48%);
+      color: #4A3B5C;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Opening Gift Overlay */
+    #gift-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #EFE9FB 0%, #FFFBF5 50%, #FFE5D4 100%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s ease, visibility 0.65s;
+    }
+
+    #gift-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Gift Box CSS Animation */
+    .gift-container {
+      position: relative;
+      width: 140px;
+      height: 130px;
+      cursor: pointer;
+      animation: giftBounce 2.2s ease-in-out infinite;
+    }
+
+    .gift-container.unwrapping {
+      animation: giftShake 0.45s ease forwards;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-10px) rotate(-1.5deg); }
+      60% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    @keyframes giftShake {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.06) rotate(-6deg); }
+      50% { transform: scale(1.1) rotate(6deg); }
+      75% { transform: scale(1.08) rotate(-3deg); }
+      100% { transform: scale(1.15) rotate(0deg); }
+    }
+
+    .gift-lid {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      transform-origin: center bottom;
+    }
+
+    .gift-container.unwrapping .gift-lid {
+      transform: translateY(-75px) rotate(-18deg) scale(1.05);
+      opacity: 0;
+    }
+
+    /* Floating pastel balloons */
+    .balloons-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50% 50% 48% 48%;
+      opacity: 0.55;
+      animation: floatBalloon linear infinite;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 1px;
+      height: 24px;
+      background: rgba(74, 59, 92, 0.18);
+    }
+
+    @keyframes floatBalloon {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-3deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.55; }
+      50% { transform: translateY(-55vh) translateX(18px) rotate(4deg); }
+      90% { opacity: 0.55; }
+      100% {
+        transform: translateY(-120vh) translateX(-14px) rotate(-3deg);
+        opacity: 0;
+      }
+    }
+
+    /* Washi tape effect on scrapbook cards */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 88px;
+      height: 24px;
+      border-radius: 3px;
+      opacity: 0.72;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(74, 59, 92, 0.08);
+    }
+
+    .scrap-card {
+      position: relative;
+      background: #FFFFFF;
+      padding: 14px 14px 20px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(155, 126, 222, 0.22);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    .scrap-tilt-1 { transform: rotate(-1.5deg); }
+    .scrap-tilt-2 { transform: rotate(1.4deg); }
+    .scrap-tilt-3 { transform: rotate(-1.1deg); }
+    .scrap-tilt-4 { transform: rotate(1.6deg); }
+
+    .scrap-card:hover,
+    .scrap-card:active {
+      transform: rotate(0deg) translateY(-5px) scale(1.01);
+      box-shadow: 0 20px 38px -10px rgba(155, 126, 222, 0.24);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Candle flame animation */
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.9s ease-in-out infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame.extinguished {
+      opacity: 0;
+      transform: scale(0.2) translateY(-8px);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      100% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+    }
+
+    .smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.puff {
+      animation: puffUp 1s ease-out forwards;
+    }
+
+    @keyframes puffUp {
+      0% { opacity: 0.7; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.8); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen relative">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 1. Opening Screen with Interactive Gift Box -->
+  <div id="gift-overlay" role="dialog" aria-label="Birthday Gift Surprise">
+    <div class="text-center px-6 max-w-sm">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-lilac/30 shadow-sm mb-8">
+        <span class="text-xs font-semibold uppercase tracking-widest text-lilac">January 1st • Special Delivery</span>
+      </div>
+
+      <!-- Animated Gift Box -->
+      <div id="gift-box" class="gift-container mx-auto mb-8" role="button" tabindex="0" aria-label="Tap to open your birthday gift">
+        <svg viewBox="0 0 160 150" class="w-full h-full drop-shadow-xl">
+          <!-- Lid Group -->
+          <g class="gift-lid">
+            <!-- Bow Loops -->
+            <path d="M80 42 C58 10, 32 22, 48 44 C56 54, 72 46, 80 44 Z" fill="#D96B8A" />
+            <path d="M80 42 C102 10, 128 22, 112 44 C104 54, 88 46, 80 44 Z" fill="#D96B8A" />
+            <circle cx="80" cy="43" r="8" fill="#F4A27E" />
+            <!-- Lid Base -->
+            <rect x="20" y="42" width="120" height="24" rx="7" fill="#9B7EDE" />
+            <rect x="70" y="42" width="20" height="24" fill="#F4A27E" />
+          </g>
+          <!-- Box Body -->
+          <rect x="28" y="66" width="104" height="72" rx="10" fill="#B69EEA" />
+          <!-- Ribbon Vertical -->
+          <rect x="70" y="66" width="20" height="72" fill="#F4A27E" />
+          <!-- Subtle Highlight -->
+          <rect x="34" y="72" width="12" height="58" rx="6" fill="white" opacity="0.22" />
+        </svg>
+      </div>
+
+      <h1 class="font-serif text-3xl font-bold text-plum mb-3">
+        A little surprise for <span class="italic text-berry">Nandini</span>
+      </h1>
+      <p class="text-sm text-plum/70 mb-6">
+        Tap the gift box to unwrap your birthday &amp; New Year note!
+      </p>
+      <button
+        id="open-gift-btn"
+        type="button"
+        class="px-7 py-3 rounded-full bg-gradient-to-r from-lilac to-berry text-white text-sm font-semibold shadow-lg active:scale-95 transition-transform cursor-pointer"
+      >
+        Tap to Unwrap ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Pastel Balloons Layer -->
+  <div class="balloons-layer" aria-hidden="true" id="balloons-container"></div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="relative z-10 w-full max-w-lg mx-auto px-5 pb-16 pt-12">
+
+    <!-- 2. Warm Header -->
+    <header class="text-center pt-6 pb-12 reveal visible">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lavender/90 border border-lilac/25 shadow-sm mb-5">
+        <span class="text-berry text-xs">✦</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-plum/85">Jan 1 • 2027</span>
+        <span class="text-berry text-xs">✦</span>
+      </div>
+
+      <h1 class="font-serif text-[2.35rem] sm:text-5xl leading-[1.16] font-bold text-plum mb-4">
+        Happy Birthday &amp;<br />
+        Happy New Year,<br />
+        <span class="italic text-berry">Nandini!</span>
+      </h1>
+
+      <p class="text-[0.98rem] sm:text-base leading-relaxed text-plum/75 max-w-xs mx-auto">
+        Here’s to a soft, bright, joy-filled start to your brand new year.
+      </p>
+    </header>
+
+    <!-- 3. Sequential 4-Photo Scrapbook Layout -->
+    <section class="pb-12">
+      <div class="text-center mb-9 reveal">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-lilac block mb-1.5">
+          Photo Scrapbook
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-plum">
+          Four Shades of You
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-10">
+
+        <!-- Photo 1 -->
+        <article class="scrap-card scrap-tilt-1 shadow-scrapbook reveal">
+          <div class="washi-tape bg-peach"></div>
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-lavender/60 border border-lilac/15 flex items-center justify-center">
+            <img
+              src="photo1.webp"
+              alt="Golden evening glow"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-lavender via-cream to-peach/80">
+              <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center mb-3 text-lilac">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <p class="font-serif text-base font-medium text-plum">Frame 01</p>
+              <span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/80 text-[11px] font-semibold text-lilac border border-lilac/25">photo1.webp</span>
+            </div>
+          </div>
+          <div class="pt-4 text-center">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-apricot block mb-0.5">01</span>
+            <p class="font-serif italic text-lg text-plum">Golden evening glow</p>
+          </div>
+        </article>
+
+        <!-- Photo 2 -->
+        <article class="scrap-card scrap-tilt-2 shadow-scrapbook reveal">
+          <div class="washi-tape bg-lavender" style="transform: translateX(-50%) rotate(2.5deg);"></div>
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-peach/50 border border-apricot/20 flex items-center justify-center">
+            <img
+              src="photo2.webp"
+              alt="Classic grace"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-peach via-cream to-lavender/90">
+              <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center mb-3 text-berry">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <p class="font-serif text-base font-medium text-plum">Frame 02</p>
+              <span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/80 text-[11px] font-semibold text-berry border border-berry/25">photo2.webp</span>
+            </div>
+          </div>
+          <div class="pt-4 text-center">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-lilac block mb-0.5">02</span>
+            <p class="font-serif italic text-lg text-plum">Classic grace</p>
+          </div>
+        </article>
+
+        <!-- Photo 3 -->
+        <article class="scrap-card scrap-tilt-3 shadow-scrapbook reveal">
+          <div class="washi-tape bg-peach"></div>
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-lavender/50 border border-lilac/15 flex items-center justify-center">
+            <img
+              src="photo3.webp"
+              alt="Soft pastel vibes"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-lavender via-[#FFF8F6] to-peach/80">
+              <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center mb-3 text-lilac">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <p class="font-serif text-base font-medium text-plum">Frame 03</p>
+              <span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/80 text-[11px] font-semibold text-lilac border border-lilac/25">photo3.webp</span>
+            </div>
+          </div>
+          <div class="pt-4 text-center">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-apricot block mb-0.5">03</span>
+            <p class="font-serif italic text-lg text-plum">Soft pastel vibes</p>
+          </div>
+        </article>
+
+        <!-- Photo 4 -->
+        <article class="scrap-card scrap-tilt-4 shadow-scrapbook reveal">
+          <div class="washi-tape bg-lavender" style="transform: translateX(-50%) rotate(1.8deg);"></div>
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-peach/50 border border-apricot/20 flex items-center justify-center">
+            <img
+              src="photo4.webp"
+              alt="Ready to own 2027"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-peach/85 via-cream to-lavender">
+              <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center mb-3 text-berry">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <p class="font-serif text-base font-medium text-plum">Frame 04</p>
+              <span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/80 text-[11px] font-semibold text-berry border border-berry/25">photo4.webp</span>
+            </div>
+          </div>
+          <div class="pt-4 text-center">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-lilac block mb-0.5">04</span>
+            <p class="font-serif italic text-lg text-plum">Ready to own 2027</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Interactive Birthday Cake Section -->
+    <section class="pt-6 pb-8 reveal">
+      <div class="rounded-3xl bg-white/95 border border-lilac/20 shadow-card-soft p-7 sm:p-9 text-center">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry block mb-2">
+          Make a Wish
+        </span>
+        <h2 class="font-serif text-2xl sm:text-[1.75rem] font-semibold text-plum mb-2">
+          Blow out the candles!
+        </h2>
+        <p id="cake-hint" class="text-xs sm:text-sm text-plum/65 mb-6">
+          Tap the glowing candles below to blow them out
+        </p>
+
+        <!-- Interactive SVG Cake -->
+        <div class="relative w-60 h-48 mx-auto mb-5 flex items-center justify-center">
+          <svg id="birthday-cake" viewBox="0 0 220 180" class="w-full h-full cursor-pointer select-none">
+            <!-- Plate -->
+            <ellipse cx="110" cy="156" rx="92" ry="12" fill="#EFE9FB" />
+            <!-- Bottom Tier -->
+            <rect x="38" y="108" width="144" height="46" rx="12" fill="#FFE5D4" />
+            <path d="M38 118 Q56 130 74 118 T110 118 T146 118 T182 118 L182 108 Q182 100 174 100 L46 100 Q38 100 38 108 Z" fill="#F4A27E" opacity="0.65" />
+            <!-- Top Tier -->
+            <rect x="60" y="70" width="100" height="40" rx="10" fill="#D96B8A" opacity="0.88" />
+            <!-- Cream Frosting Drips -->
+            <path d="M60 76 Q72 90 85 78 T110 78 T135 78 T160 76 L160 70 Q160 62 152 62 L68 62 Q60 62 60 70 Z" fill="#FFFBF5" />
+
+            <!-- Candle 1 -->
+            <g class="candle" data-candle="0" transform="translate(80, 32)">
+              <rect x="-4" y="8" width="8" height="24" rx="3" fill="#9B7EDE" />
+              <line x1="0" y1="8" x2="0" y2="3" stroke="#4A3B5C" stroke-width="1.5" />
+              <circle class="smoke" cx="0" cy="-2" r="4" fill="#B8B0C8" />
+              <path class="flame" d="M0 -12 C5 -5, 5 1, 0 3 C-5 1, -5 -5, 0 -12 Z" fill="#FBBF24" />
+              <path class="flame" d="M0 -7 C2.5 -3, 2.5 0, 0 1.5 C-2.5 0, -2.5 -3, 0 -7 Z" fill="#FEF3C7" />
+            </g>
+
+            <!-- Candle 2 -->
+            <g class="candle" data-candle="1" transform="translate(110, 28)">
+              <rect x="-4" y="8" width="8" height="28" rx="3" fill="#F4A27E" />
+              <line x1="0" y1="8" x2="0" y2="3" stroke="#4A3B5C" stroke-width="1.5" />
+              <circle class="smoke" cx="0" cy="-2" r="4" fill="#B8B0C8" />
+              <path class="flame" d="M0 -12 C5 -5, 5 1, 0 3 C-5 1, -5 -5, 0 -12 Z" fill="#FBBF24" />
+              <path class="flame" d="M0 -7 C2.5 -3, 2.5 0, 0 1.5 C-2.5 0, -2.5 -3, 0 -7 Z" fill="#FEF3C7" />
+            </g>
+
+            <!-- Candle 3 -->
+            <g class="candle" data-candle="2" transform="translate(140, 32)">
+              <rect x="-4" y="8" width="8" height="24" rx="3" fill="#D96B8A" />
+              <line x1="0" y1="8" x2="0" y2="3" stroke="#4A3B5C" stroke-width="1.5" />
+              <circle class="smoke" cx="0" cy="-2" r="4" fill="#B8B0C8" />
+              <path class="flame" d="M0 -12 C5 -5, 5 1, 0 3 C-5 1, -5 -5, 0 -12 Z" fill="#FBBF24" />
+              <path class="flame" d="M0 -7 C2.5 -3, 2.5 0, 0 1.5 C-2.5 0, -2.5 -3, 0 -7 Z" fill="#FEF3C7" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Revealed Birthday Note after candles are blown out -->
+        <div
+          id="cake-note"
+          class="hidden rounded-2xl bg-gradient-to-br from-lavender/75 via-cream to-peach/65 border border-lilac/20 p-5 mt-4 transition-all"
+        >
+          <p class="font-serif italic text-base text-plum leading-relaxed mb-3">
+            "Wish granted! No more 'no plans' birthdays from today—go eat good cake, enjoy the fresh start, and let's catch up properly in Gurgaon soon."
+          </p>
+          <p class="text-xs font-semibold tracking-wider text-berry uppercase">
+            — Happy Birthday &amp; Happy 2027 ✨
+          </p>
+        </div>
+
+        <button
+          id="blow-all-btn"
+          type="button"
+          class="mt-4 px-6 py-2.5 rounded-full bg-lavender hover:bg-peach/80 text-plum text-xs font-semibold border border-lilac/25 transition-colors cursor-pointer"
+        >
+          Blow Out Candles 💨
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center pt-6 pb-4">
+      <p class="text-xs font-medium text-plum/50">
+        Made with lavender, peach &amp; good vibes • Jan 1, 2027
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      // 1. Confetti Engine
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let confetti = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const colors = ['#9B7EDE', '#F4A27E', '#D96B8A', '#FBBF24', '#EFE9FB', '#FFE5D4'];
+
+      function launchConfetti(originY = 0.5) {
+        const x0 = canvas.width / 2;
+        const y0 = canvas.height * originY;
+        for (let i = 0; i < 105; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 4 + Math.random() * 10;
+          confetti.push({
+            x: x0 + (Math.random() - 0.5) * 80,
+            y: y0,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 6,
+            size: 6 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 10,
+            gravity: 0.25,
+            drag: 0.985,
+            opacity: 1,
+            shape: Math.random() > 0.35 ? 'rect' : 'circle'
+          });
+        }
+        if (!rafId) drawConfetti();
+      }
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          p.vx *= p.drag;
+          p.vy *= p.drag;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotSpeed;
+          if (p.y > canvas.height * 0.72) p.opacity -= 0.018;
+          if (p.opacity <= 0 || p.y > canvas.height + 30) {
+            confetti.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (confetti.length > 0) {
+          rafId = requestAnimationFrame(drawConfetti);
+        } else {
+          rafId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      // 2. Gift Box Opening Interaction
+      const giftOverlay = document.getElementById('gift-overlay');
+      const giftBox = document.getElementById('gift-box');
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      let opened = false;
+
+      function unwrapGift() {
+        if (opened) return;
+        opened = true;
+        giftBox.classList.add('unwrapping');
+        launchConfetti(0.48);
+        setTimeout(() => {
+          giftOverlay.classList.add('opened');
+        }, 550);
+      }
+
+      giftBox.addEventListener('click', unwrapGift);
+      openGiftBtn.addEventListener('click', unwrapGift);
+
+      // 3. Floating Pastel Balloons
+      const balloonsContainer = document.getElementById('balloons-container');
+      const balloonColors = ['#EFE9FB', '#FFE5D4', '#F9C6D4', '#D7C7F7', '#FFD5BA'];
+      for (let i = 0; i < 8; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        const size = 34 + Math.random() * 24;
+        b.style.width = size + 'px';
+        b.style.height = (size * 1.18) + 'px';
+        b.style.left = (6 + Math.random() * 88) + '%';
+        b.style.background = balloonColors[i % balloonColors.length];
+        b.style.animationDuration = (18 + Math.random() * 14) + 's';
+        b.style.animationDelay = (-Math.random() * 16) + 's';
+        balloonsContainer.appendChild(b);
+      }
+
+      // 4. Scroll Reveal Observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 5. Interactive Candles
+      const candles = document.querySelectorAll('.candle');
+      const blown = new Set();
+      const cakeHint = document.getElementById('cake-hint');
+      const cakeNote = document.getElementById('cake-note');
+      const blowAllBtn = document.getElementById('blow-all-btn');
+
+      function extinguishCandle(candleEl) {
+        const id = candleEl.getAttribute('data-candle');
+        if (blown.has(id)) return;
+        blown.add(id);
+        candleEl.querySelectorAll('.flame').forEach((f) => f.classList.add('extinguished'));
+        const smoke = candleEl.querySelector('.smoke');
+        if (smoke) smoke.classList.add('puff');
+
+        if (blown.size === candles.length) {
+          cakeHint.textContent = 'Yay! All candles blown out 🎉';
+          cakeNote.classList.remove('hidden');
+          blowAllBtn.textContent = 'Pop More Confetti 🎉';
+          launchConfetti(0.65);
+        }
+      }
+
+      candles.forEach((c) => {
+        c.addEventListener('click', (e) => {
+          e.stopPropagation();
+          extinguishCandle(c);
+        });
+      });
+
+      blowAllBtn.addEventListener('click', () => {
+        if (blown.size < candles.length) {
+          candles.forEach((c) => extinguishCandle(c));
+        } else {
+          launchConfetti(0.62);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
